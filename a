@@ -1,0 +1,65 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string logPath = "log.txt";
+        DateTime startTime = DateTime.Now;
+        
+        try
+        {
+            Console.Write("Введите a: ");
+            int a = int.Parse(Console.ReadLine());
+            
+            Console.Write("Введите b: ");
+            int b = int.Parse(Console.ReadLine());
+            
+            Console.Write("Введите c: ");
+            int c = int.Parse(Console.ReadLine());
+            
+            Debug.Assert(c != 0, "c не может быть равно 0");
+            Debug.Assert(a != 0, "a не может быть равно 0");
+            
+            if (c == 0)
+            {
+                Console.WriteLine("Ошибка: c = 0");
+                File.WriteAllText(logPath, $"{startTime}: Ошибка - c = 0\n");
+                return;
+            }
+            
+            if (a == 0)
+            {
+                Console.WriteLine("Ошибка: a = 0");
+                File.WriteAllText(logPath, $"{startTime}: Ошибка - a = 0\n");
+                return;
+            }
+            
+            if ((-b) % a != 0)
+            {
+                Console.WriteLine("Нет целочисленных решений");
+                File.WriteAllText(logPath, $"{startTime}: Нет решений - {a}x + {b} = 0\n");
+                return;
+            }
+            
+            int x = -b / a;
+            Console.WriteLine($"x = {x}");
+            
+            double check = (a * x + b) / (double)c;
+            Console.WriteLine($"Проверка: ({a}*{x}+{b})/{c} = {check}");
+            
+            File.WriteAllText(logPath, $"{startTime}: Успех - a={a}, b={b}, c={c}, x={x}\n");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка: {ex.Message}");
+            File.WriteAllText(logPath, $"{startTime}: Исключение - {ex.Message}\n");
+        }
+        
+        DateTime endTime = DateTime.Now;
+        TimeSpan duration = endTime - startTime;
+        Console.WriteLine($"Время выполнения: {duration.TotalMilliseconds} мс");
+    }
+}
